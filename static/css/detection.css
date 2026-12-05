@@ -195,3 +195,19 @@ button:hover {
         transform: translateY(0);
     }
 }
+.loading-message {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 12px;
+    background: #eef4ff;
+    color: #234477;
+    text-align: center;
+}
+
+.loading-message h3 {
+    margin-bottom: 12px;
+}
+
+.loading-message p {
+    margin: 8px 0;
+}

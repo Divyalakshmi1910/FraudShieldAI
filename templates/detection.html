@@ -24,6 +24,9 @@
                 id="smsMessage"
                 placeholder="Enter your SMS message">
             </textarea>
+            <button type="button" id="analyzeSms">
+             Analyse SMS
+           </button>
 
         </div>
 
@@ -101,7 +104,12 @@
 
 
         <button type="submit">Analyse Now</button>
-
+     <div id="loadingMessage" hidden>
+    Shieldy is analysing your message...
+    <p>Scanning suspicious patterns...</p>
+    <p>Checking warning indicators...</p>
+    <p>Preparing your analysis...</p>
+   </div>
     </form>
 
 </div>
