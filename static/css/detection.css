@@ -132,3 +132,66 @@ button:hover {
         margin: 30px 15px;
     }
 }
+.detection-container {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(0, 220, 255, 0.2);
+}
+
+.detection-container h2,
+.detection-container h3 {
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+.detection-container input,
+.detection-container textarea,
+.detection-container select {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border-radius: 9px;
+    border: 1px solid #34445f;
+    background: #111d33;
+    color: white;
+    box-sizing: border-box;
+}
+
+.detection-container textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.module-form {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.module-form.active {
+    display: block;
+}
+
+.detection-container button {
+    padding: 13px 25px;
+    border: none;
+    border-radius: 9px;
+    background: #00c8e8;
+    color: #071426;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

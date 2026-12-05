@@ -48,3 +48,36 @@ document.getElementById("analyseButton").addEventListener(
 
     }
 );
+const moduleSelect = document.getElementById("moduleSelect");
+
+const forms = document.querySelectorAll(".module-form");
+
+
+function showSelectedForm() {
+
+    const selectedModule = moduleSelect.value;
+
+    forms.forEach(form => {
+        form.classList.remove("active");
+    });
+
+    document.getElementById(selectedModule + "Form")
+        .classList.add("active");
+
+}
+
+
+moduleSelect.addEventListener("change", showSelectedForm);
+
+
+showSelectedForm();
+
+
+document.getElementById("detectionForm")
+    .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        alert("Input received! Backend integration will be added later.");
+
+    });

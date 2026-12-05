@@ -1,121 +1,107 @@
-<!DOCTYPE html>
-<html lang="en">
+<div class="detection-container">
 
-<head>
+    <h2>Select Detection Module</h2>
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <select id="moduleSelect">
 
-    <title>Detection Centre | FraudShield AI</title>
+        <option value="sms">SMS Detection</option>
+        <option value="email">Email Detection</option>
+        <option value="transaction">Transaction Detection</option>
+        <option value="qr">QR Analysis</option>
+        <option value="document">Document Analysis</option>
+        <option value="conversation">Conversation Analysis</option>
 
-    <link rel="stylesheet"
-    href="{{ url_for('static', filename='css/detection.css') }}">
+    </select>
 
-</head>
 
-<body>
+    <form id="detectionForm">
 
-    <header>
-        <h2>🛡️ FraudShield AI</h2>
-        <a href="/">Home</a>
-    </header>
+        <div id="smsForm" class="module-form">
 
-    <main>
-
-        <section class="heading">
-
-            <p>INTELLIGENT ANALYSIS</p>
-
-            <h1>Detection Centre</h1>
-
-            <p>
-                Choose a detection module and submit suspicious content
-                for preliminary analysis.
-            </p>
-
-        </section>
-
-        <section class="detection-grid">
-
-            <div class="detection-card">
-
-                <span>💳</span>
-
-                <h2>Transaction Analysis</h2>
-
-                <p>Inspect unusual transaction patterns.</p>
-
-                <button onclick="selectModule('transaction')">
-                    Analyse Transaction
-                </button>
-
-            </div>
-
-            <div class="detection-card">
-
-                <span>💬</span>
-
-                <h2>SMS Analysis</h2>
-
-                <p>Check suspicious SMS messages.</p>
-
-                <button onclick="selectModule('sms')">
-                    Analyse SMS
-                </button>
-
-            </div>
-
-            <div class="detection-card">
-
-                <span>📧</span>
-
-                <h2>Email Analysis</h2>
-
-                <p>Inspect possible phishing emails.</p>
-
-                <button onclick="selectModule('email')">
-                    Analyse Email
-                </button>
-
-            </div>
-
-            <div class="detection-card">
-
-                <span>📷</span>
-
-                <h2>QR Analysis</h2>
-
-                <p>Inspect QR code destinations.</p>
-
-                <button onclick="selectModule('qr')">
-                    Analyse QR
-                </button>
-
-            </div>
-
-        </section>
-
-        <section class="submission">
-
-            <h2 id="selectedTitle">Select a Detection Module</h2>
+            <h3>SMS Analysis</h3>
 
             <textarea
-                id="messageInput"
-                placeholder="Enter suspicious message or email content..."
-            ></textarea>
+                id="smsMessage"
+                placeholder="Enter your SMS message">
+            </textarea>
 
-            <button id="analyseButton">
-                Analyse Content
-            </button>
+        </div>
 
-            <p id="status"></p>
 
-        </section>
+        <div id="emailForm" class="module-form">
 
-    </main>
+            <h3>Email Analysis</h3>
 
-    <script src="{{ url_for('static', filename='js/detection.js') }}"></script>
+            <input type="email" id="emailSender"
+                   placeholder="Sender email">
 
-</body>
+            <input type="text" id="emailSubject"
+                   placeholder="Email subject">
 
-</html>
+            <textarea id="emailBody"
+                      placeholder="Enter email body"></textarea>
+
+        </div>
+
+
+        <div id="transactionForm" class="module-form">
+
+            <h3>Transaction Analysis</h3>
+
+            <input type="number" id="amount"
+                   placeholder="Transaction amount">
+
+            <input type="number" id="averageAmount"
+                   placeholder="Average transaction amount">
+
+            <input type="number" id="transactions"
+                   placeholder="Transactions in last hour">
+
+            <label>
+                <input type="checkbox" id="newPayee">
+                New payee
+            </label>
+
+            <label>
+                <input type="checkbox" id="locationMismatch">
+                Location mismatch
+            </label>
+
+        </div>
+
+
+        <div id="qrForm" class="module-form">
+
+            <h3>QR Analysis</h3>
+
+            <input type="file" id="qrImage" accept="image/*">
+
+        </div>
+
+
+        <div id="documentForm" class="module-form">
+
+            <h3>Document Analysis</h3>
+
+            <input type="file" id="documentFile"
+                   accept=".txt,.pdf,.docx">
+
+        </div>
+
+
+        <div id="conversationForm" class="module-form">
+
+            <h3>Conversation Analysis</h3>
+
+            <textarea id="conversationText"
+                      placeholder="Enter conversation messages">
+            </textarea>
+
+        </div>
+
+
+        <button type="submit">Analyse Now</button>
+
+    </form>
+
+</div>
