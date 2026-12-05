@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Detection Centre | FraudShield AI</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/detection.css') }}">
+
+</head>
+
+<body>
+
+    <header>
+        <h2>🛡️ FraudShield AI</h2>
+        <a href="/">Home</a>
+    </header>
+
+    <main>
+
+        <section class="heading">
+
+            <p>INTELLIGENT ANALYSIS</p>
+
+            <h1>Detection Centre</h1>
+
+            <p>
+                Choose a detection module and submit suspicious content
+                for preliminary analysis.
+            </p>
+
+        </section>
+
+        <section class="detection-grid">
+
+            <div class="detection-card">
+
+                <span>💳</span>
+
+                <h2>Transaction Analysis</h2>
+
+                <p>Inspect unusual transaction patterns.</p>
+
+                <button onclick="selectModule('transaction')">
+                    Analyse Transaction
+                </button>
+
+            </div>
+
+            <div class="detection-card">
+
+                <span>💬</span>
+
+                <h2>SMS Analysis</h2>
+
+                <p>Check suspicious SMS messages.</p>
+
+                <button onclick="selectModule('sms')">
+                    Analyse SMS
+                </button>
+
+            </div>
+
+            <div class="detection-card">
+
+                <span>📧</span>
+
+                <h2>Email Analysis</h2>
+
+                <p>Inspect possible phishing emails.</p>
+
+                <button onclick="selectModule('email')">
+                    Analyse Email
+                </button>
+
+            </div>
+
+            <div class="detection-card">
+
+                <span>📷</span>
+
+                <h2>QR Analysis</h2>
+
+                <p>Inspect QR code destinations.</p>
+
+                <button onclick="selectModule('qr')">
+                    Analyse QR
+                </button>
+
+            </div>
+
+        </section>
+
+        <section class="submission">
+
+            <h2 id="selectedTitle">Select a Detection Module</h2>
+
+            <textarea
+                id="messageInput"
+                placeholder="Enter suspicious message or email content..."
+            ></textarea>
+
+            <button id="analyseButton">
+                Analyse Content
+            </button>
+
+            <p id="status"></p>
+
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/detection.js') }}"></script>
+
+</body>
+
+</html>
