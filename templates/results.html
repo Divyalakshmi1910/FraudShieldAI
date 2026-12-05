@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analysis Results | FraudShield AI</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/results.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h2>🛡️ FraudShield AI</h2>
+        <a href="/">Home</a>
+    </header>
+
+    <main>
+
+        <section class="page-heading">
+
+            <p>INTELLIGENT INVESTIGATION</p>
+
+            <h1>Analysis Results</h1>
+
+            <p>Understand the signals behind your assessment.</p>
+
+        </section>
+
+        <section class="result-container">
+
+            <div class="shieldy">
+                🤖
+                <p>Shieldy has completed the analysis!</p>
+            </div>
+
+            <div class="risk-card">
+
+                <p class="label">OVERALL RISK LEVEL</p>
+
+                <h2 id="riskLevel">Awaiting Analysis</h2>
+
+                <div class="risk-meter">
+                    <div id="riskBar"></div>
+                </div>
+
+                <p id="riskScore">Risk score: --</p>
+
+            </div>
+
+            <div class="details-card">
+
+                <h2>Detection Summary</h2>
+
+                <p id="prediction">
+                    Your analysis results will appear here.
+                </p>
+
+            </div>
+
+            <div class="details-card">
+
+                <h2>Warning Indicators</h2>
+
+                <ul id="indicators">
+                    <li>No results available yet.</li>
+                </ul>
+
+            </div>
+
+            <div class="details-card">
+
+                <h2>Why was this flagged?</h2>
+
+                <p id="explanation">
+                    Explanation will appear here.
+                </p>
+
+            </div>
+
+            <p class="disclaimer">
+                This assessment identifies potential warning signs.
+                It does not independently establish whether fraud occurred.
+                Verify important findings before taking action.
+            </p>
+
+            <button onclick="window.location.href='/'">
+                Return Home
+            </button>
+
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/results.js') }}"></script>
+
+</body>
+</html>
