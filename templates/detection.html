@@ -1,0 +1,114 @@
+<div class="detection-container">
+
+    <h2>Select Detection Module</h2>
+
+    <select id="moduleSelect">
+        <option value="sms">SMS Detection</option>
+        <option value="email">Email Detection</option>
+        <option value="transaction">Transaction Detection</option>
+        <option value="qr">QR Analysis</option>
+        <option value="document">Document Analysis</option>
+        <option value="conversation">Conversation Analysis</option>
+    </select>
+
+    <h3 id="selectedTitle">SMS Analysis</h3>
+
+    <p id="status">Select a detection module.</p>
+
+    <form id="detectionForm">
+
+        <div id="smsForm" class="module-form">
+
+            <h3>SMS Analysis</h3>
+
+            <textarea
+                id="messageInput"
+                placeholder="Enter your SMS message"
+                rows="5"></textarea>
+
+            <button type="button" id="analyseButton">
+                Analyse SMS
+            </button>
+
+        </div>
+
+        <div id="emailForm" class="module-form" hidden>
+
+            <h3>Email Analysis</h3>
+
+            <input type="email" id="emailSender" placeholder="Sender email">
+            <input type="text" id="emailSubject" placeholder="Email subject">
+            <textarea id="emailBody" placeholder="Enter email body"></textarea>
+
+            <p>Email detection is not connected yet.</p>
+
+        </div>
+
+        <div id="transactionForm" class="module-form" hidden>
+
+            <h3>Transaction Analysis</h3>
+
+            <input type="number" id="amount" placeholder="Transaction amount">
+            <input type="number" id="averageAmount" placeholder="Average transaction amount">
+            <input type="number" id="transactions" placeholder="Transactions in last hour">
+
+            <label>
+                <input type="checkbox" id="newPayee">
+                New payee
+            </label>
+
+            <label>
+                <input type="checkbox" id="locationMismatch">
+                Location mismatch
+            </label>
+
+            <p>Transaction detection is not connected yet.</p>
+
+        </div>
+
+        <div id="qrForm" class="module-form" hidden>
+
+            <h3>QR Analysis</h3>
+
+            <input type="file" id="qrImage" accept="image/*">
+
+            <p>QR detection is not connected yet.</p>
+
+        </div>
+
+        <div id="documentForm" class="module-form" hidden>
+
+            <h3>Document Analysis</h3>
+
+            <input type="file" id="documentFile" accept=".txt,.pdf,.docx">
+
+            <p>Document detection is not connected yet.</p>
+
+        </div>
+
+        <div id="conversationForm" class="module-form" hidden>
+
+            <h3>Conversation Analysis</h3>
+
+            <textarea
+                id="conversationText"
+                placeholder="Enter conversation messages"></textarea>
+
+            <p>Conversation detection is not connected yet.</p>
+
+        </div>
+
+        <div id="loadingMessage" hidden>
+            <p>Shieldy is analysing your message...</p>
+            <p>Scanning suspicious patterns...</p>
+            <p>Checking warning indicators...</p>
+            <p>Preparing your analysis...</p>
+        </div>
+
+        <div id="analysisResults"></div>
+
+    </form>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/detection.js') }}"></script>

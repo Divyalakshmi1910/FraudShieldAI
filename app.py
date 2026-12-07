@@ -13,6 +13,21 @@ def home():
     return render_template("index.html")
 
 
+@app.route("/detection")
+def detection():
+    return render_template("detection.html")
+
+
+@app.route("/results")
+def results():
+    return render_template("results.html")
+
+
+@app.route("/dashboard")
+def dashboard():
+    return render_template("dashboard.html")
+
+
 @app.route("/api/analyze/sms", methods=["POST"])
 def analyze_sms_api():
 
@@ -58,7 +73,7 @@ def analyze_sms_api():
         # Step 6: Return response
         return jsonify(final_result), 200
 
-    except Exception as e:
+    except Exception:
         app.logger.exception("SMS analysis failed")
 
         return jsonify({

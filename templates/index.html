@@ -1,19 +1,131 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FraudShield AI</title>
+
+    <title>FraudShield AI | Digital Safety Intelligence</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
 </head>
+
 <body>
 
-    <h1>FraudShield AI</h1>
+    <header class="navbar">
 
-    <h2>AI-Powered Fraud Detection System</h2>
+        <div class="logo">
+            🛡️ FraudShield AI
+        </div>
 
-    <p>Welcome to FraudShield AI.</p>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+            <a href="#learn">Learn</a>
+        </nav>
 
-    <p>Your security is our priority.</p>
+        <button class="nav-button">Get Started</button>
+
+    </header>
+
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <p class="tagline">
+                    INTELLIGENCE THAT PROTECTS
+                </p>
+
+                <h1>
+                    Don't just detect fraud.<br>
+                    <span>Connect the clues.</span>
+                </h1>
+
+                <p class="description">
+                    An intelligent multichannel fraud detection
+                    platform designed to identify suspicious
+                    digital activities and uncover hidden patterns.
+                </p>
+
+                <button class="primary-button" id="exploreButton">
+                    Explore FraudShield →
+                </button>
+
+            </div>
+
+            <div class="shieldy">
+
+                <div class="mascot-circle">
+                    🤖
+                </div>
+
+                <h3>Meet Shieldy!</h3>
+
+                <p>Your digital safety companion.</p>
+
+            </div>
+
+        </section>
+
+        <section class="features" id="features">
+
+            <h2>One Platform. Multiple Layers of Protection.</h2>
+
+            <p>Explore our intelligent detection capabilities.</p>
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+                    <span>💳</span>
+                    <h3>Transaction Analysis</h3>
+                    <p>Identify unusual transaction patterns.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span>💬</span>
+                    <h3>SMS Scam Detection</h3>
+                    <p>Analyse suspicious messages.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span>📧</span>
+                    <h3>Email Protection</h3>
+                    <p>Identify potential phishing indicators.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span>🔍</span>
+                    <h3>Fraud Intelligence</h3>
+                    <p>Explore connections between suspicious indicators.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="about" id="about">
+
+            <h2>Security Begins With Awareness.</h2>
+
+            <p>
+                FraudShield AI combines intelligent analysis,
+                explainable results and digital safety education
+                to help people recognise suspicious activities.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer id="learn">
+        <p>FraudShield AI | Don't just detect fraud. Connect the clues.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 
 </body>
 </html>

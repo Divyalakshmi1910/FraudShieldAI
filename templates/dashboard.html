@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FraudShield AI Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <main class="dashboard">
+
+        <h1>Fraud Analytics Dashboard</h1>
+
+        <p>Overview of analysis activity</p>
+
+
+        <section class="stats">
+
+            <div class="card">
+                <h3>Total Analyses</h3>
+                <h2 id="totalAnalyses">120</h2>
+            </div>
+
+            <div class="card">
+                <h3>High Risk</h3>
+                <h2 id="highRisk">35</h2>
+            </div>
+
+            <div class="card">
+                <h3>Medium Risk</h3>
+                <h2 id="mediumRisk">50</h2>
+            </div>
+
+            <div class="card">
+                <h3>Low Risk</h3>
+                <h2 id="lowRisk">35</h2>
+            </div>
+
+        </section>
+
+
+        <section class="charts">
+
+            <div class="card chart-card">
+
+                <h3>Risk Distribution</h3>
+
+                <canvas id="riskChart"></canvas>
+
+            </div>
+
+
+            <div class="card chart-card">
+
+                <h3>Detection Distribution</h3>
+
+                <canvas id="moduleChart"></canvas>
+
+            </div>
+
+        </section>
+
+
+        <section class="card history">
+
+            <h3>Recent Analysis History</h3>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Module</th>
+                        <th>Risk</th>
+                        <th>Score</th>
+                        <th>Date</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="historyTable">
+
+                    <tr>
+                        <td>1</td>
+                        <td>SMS</td>
+                        <td>High</td>
+                        <td>90</td>
+                        <td>Demo</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <p class="demo-note">
+                Demo data only — not actual analysis statistics.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}">
+    </script>
+
+</body>
+
+</html>
