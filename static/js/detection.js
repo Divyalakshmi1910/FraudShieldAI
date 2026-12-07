@@ -1,83 +1,183 @@
 let selectedModule = "";
 
-function selectModule(module) {
+const moduleSelect = document.getElementById("moduleSelect");
+const analyseButton = document.getElementById("analyseButton");
+const status = document.getElementById("status");
 
+const moduleTitles = {
+    transaction: "Transaction Analysis",
+    sms: "SMS Analysis",
+    email: "Email Analysis",
+    qr: "QR Analysis",
+    document: "Document Analysis",
+    conversation: "Conversation Analysis"
+};
+
+const moduleForms = {
+    sms: "smsForm",
+    email: "emailForm",
+    transaction: "transactionForm",
+    qr: "qrForm",
+    document: "documentForm",
+    conversation: "conversationForm"
+};
+
+function selectModule(module) {
     selectedModule = module;
 
-    const titles = {
-        transaction: "Transaction Analysis",
-        sms: "SMS Analysis",
-        email: "Email Analysis",
-        qr: "QR Code Analysis"
-    };
-
     document.getElementById("selectedTitle").textContent =
-        titles[module];
+        moduleTitles[module] || "Detection Analysis";
 
-    document.getElementById("status").textContent =
-        "Selected: " + titles[module];
+    status.textContent =
+        "Selected: " + (moduleTitles[module] || module);
 
-    document.getElementById("messageInput").placeholder =
-        module === "qr"
-            ? "QR image upload will be available after backend integration."
-            : "Enter content for " + titles[module];
-}
+    Object.values(moduleForms).forEach(function (formId) {
+        const form = document.getElementById(formId);
 
-document.getElementById("analyseButton").addEventListener(
-    "click",
-    function () {
-
-        const content = document.getElementById("messageInput").value;
-
-        if (!selectedModule) {
-            document.getElementById("status").textContent =
-                "Please select a detection module.";
-
-            return;
+        if (form) {
+            form.hidden = true;
         }
+    });
 
-        if (!content.trim()) {
-            document.getElementById("status").textContent =
-                "Please enter some content.";
+    const selectedForm = document.getElementById(moduleForms[module]);
 
-            return;
-        }
-
-        document.getElementById("status").textContent =
-            "Your submission interface is ready. Backend integration is coming soon.";
-
+    if (selectedForm) {
+        selectedForm.hidden = false;
     }
-);
-const moduleSelect = document.getElementById("moduleSelect");
 
-const forms = document.querySelectorAll(".module-form");
-
-
-function showSelectedForm() {
-
-    const selectedModule = moduleSelect.value;
-
-    forms.forEach(form => {
-        form.classList.remove("active");
-    });
-
-    document.getElementById(selectedModule + "Form")
-        .classList.add("active");
-
+    document.getElementById("analysisResults").innerHTML = "";
 }
 
-
-moduleSelect.addEventListener("change", showSelectedForm);
-
-
-showSelectedForm();
-
-
-document.getElementById("detectionForm")
-    .addEventListener("submit", function(event) {
-
-        event.preventDefault();
-
-        alert("Input received! Backend integration will be added later.");
-
+if (moduleSelect) {
+    moduleSelect.addEventListener("change", function () {
+        selectModule(this.value);
     });
+
+    selectModule(moduleSelect.value);
+}
+
+if (analyseButton) {
+    analyseButton.addEventListener("click", async function () {
+        const input = document.getElementById("messageInput");
+        const content = input.value.trim();
+
+        if (!content) {
+            status.textContent = "Please enter some content.";
+            return;
+        }
+
+        if (selectedModule !== "sms") {
+            status.textContent =
+                "Currently, only SMS detection is connected to the backend.";
+            return;
+        }
+
+        status.textContent = "Analysing SMS...";
+
+        const loadingMessage =
+            document.getElementById("loadingMessage");
+
+        if (loadingMessage) {
+            loadingMessage.hidden = false;
+        }
+
+        analyseButton.disabled = true;
+
+        try {
+            const response = await fetch("/api/analyze/sms", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    message: content
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "SMS analysis failed.");
+            }
+
+            status.textContent = "Analysis completed successfully.";
+
+            displayResults(data);
+
+        } catch (error) {
+            console.error("SMS Analysis Error:", error);
+
+            status.textContent =
+                error.message || "Unable to connect to the Flask backend.";
+
+        } finally {
+            analyseButton.disabled = false;
+
+            if (loadingMessage) {
+                loadingMessage.hidden = true;
+            }
+        }
+    });
+}
+
+function displayResults(data) {
+    const resultBox = document.getElementById("analysisResults");
+
+    resultBox.innerHTML = "";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "SMS Analysis Results";
+    resultBox.appendChild(heading);
+
+    const fields = [
+        ["Prediction", data.prediction],
+        ["Risk Level", data.risk_level],
+        ["Risk Score", data.risk_score],
+        ["Explanation", data.explanation]
+    ];
+
+    fields.forEach(([label, value]) => {
+        const paragraph = document.createElement("p");
+
+        paragraph.textContent =
+            label + ": " + (value ?? "Not available");
+
+        resultBox.appendChild(paragraph);
+    });
+
+    const indicatorsHeading = document.createElement("h4");
+    indicatorsHeading.textContent = "Warning Indicators";
+    resultBox.appendChild(indicatorsHeading);
+
+    const indicators = Array.isArray(data.indicators)
+        ? data.indicators
+        : [];
+
+    const indicatorList = document.createElement("ul");
+
+    indicators.forEach(indicator => {
+        const item = document.createElement("li");
+        item.textContent = indicator;
+        indicatorList.appendChild(item);
+    });
+
+    resultBox.appendChild(indicatorList);
+
+    const recommendationsHeading = document.createElement("h4");
+    recommendationsHeading.textContent = "Recommendations";
+    resultBox.appendChild(recommendationsHeading);
+
+    const recommendations = Array.isArray(data.recommendations)
+        ? data.recommendations
+        : [];
+
+    const recommendationList = document.createElement("ul");
+
+    recommendations.forEach(recommendation => {
+        const item = document.createElement("li");
+        item.textContent = recommendation;
+        recommendationList.appendChild(item);
+    });
+
+    resultBox.appendChild(recommendationList);
+}
